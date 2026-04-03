@@ -1,0 +1,6 @@
+- [x] 全局品牌词：`index.html` 的页面标题（`<title>`）、顶部导航、Hero区域标题、Footer等处不再出现 "OpenSpec"，均替换为 "Superpower Skills"。
+- [x] 顶部导航与侧边栏目录更新：移除了 `/opsx:*` 相关内容，替换为 "Superpower Skills" 对应的功能板块。
+- [x] 动态内容加载：`sections/` 目录中的 HTML 片段被重构并反映出 Superpower Skills 的核心功能，并且能在主页中被正确加载。
+- [x] 视觉风格：整体依旧保持 AI 科技风的深色/霓虹样式，没有排版错乱。
+- [x] 终端演示（Terminal Demo）：原有的终端交互内容替换为适用于 "Superpower Skills" 的对话示例。
+- [x] `script.js`：加载内容的逻辑被更新以支持新的结构。

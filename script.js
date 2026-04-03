@@ -1,5 +1,5 @@
 // ==========================================
-// OpenSpec 文档交互脚本
+// Superpower Skills 文档交互脚本
 // ==========================================
 
 // 粒子背景
@@ -336,11 +336,11 @@ document.querySelectorAll('.code-block code').forEach(block => {
 
   // 注释
   html = html.replace(/(#[^\n]*)/g, '<span style="color:#64748b;font-style:italic">$1</span>');
-  // openspec 命令
-  html = html.replace(/\b(openspec\s+\w[\w-]*)/g, '<span style="color:#a5b4fc">$1</span>');
-  // /opsx: 命令
-  html = html.replace(/(\/opsx:[a-z-]+)/g, '<span style="color:#818cf8;font-weight:600">$1</span>');
-  html = html.replace(/(\/opsx-[a-z-]+)/g, '<span style="color:#818cf8;font-weight:600">$1</span>');
+  // superpower 命令
+  html = html.replace(/\b(superpower\s+\w[\w-]*)/g, '<span style="color:#a5b4fc">$1</span>');
+  // @skills: 命令
+  html = html.replace(/(@skills:[a-z-]+)/g, '<span style="color:#818cf8;font-weight:600">$1</span>');
+  html = html.replace(/(@[a-z-]+)/g, '<span style="color:#818cf8;font-weight:600">$1</span>');
   // bash 关键词
   html = html.replace(/\b(npm|pnpm|yarn|bun|nix|export|cd)\b/g, '<span style="color:#c4b5fd">$1</span>');
   // YAML 键
@@ -355,8 +355,8 @@ document.querySelectorAll('.code-block code').forEach(block => {
   block.innerHTML = html;
 });
 
-console.log('%cOpenSpec Docs', 'color: #6366f1; font-size: 20px; font-weight: bold;');
-console.log('%cAI-native spec-driven development system', 'color: #94a3b8');
+console.log('%cSuperpower Skills Docs', 'color: #6366f1; font-size: 20px; font-weight: bold;');
+console.log('%cAI-native skills and context management system', 'color: #94a3b8');
 
 // ==========================================
 // 动态加载 sections/*.html
@@ -364,12 +364,8 @@ console.log('%cAI-native spec-driven development system', 'color: #94a3b8');
 (function loadSections() {
   const sections = [
     { containerId: 'section-getting-started', file: 'sections/getting-started.html' },
-    { containerId: 'section-concepts',        file: 'sections/concepts.html' },
-    { containerId: 'section-commands',        file: 'sections/commands.html' },
-    { containerId: 'section-cli',             file: 'sections/cli.html' },
+    { containerId: 'section-skills',          file: 'sections/skills.html' },
     { containerId: 'section-advanced',        file: 'sections/advanced.html' },
-    { containerId: 'section-practice-guide',  file: 'sections/practice-guide.html' },
-    { containerId: 'section-about',           file: 'sections/about.html' },
   ];
 
   let loadedCount = 0;
@@ -485,9 +481,9 @@ console.log('%cAI-native spec-driven development system', 'color: #94a3b8');
     document.querySelectorAll('.code-block pre code').forEach(block => {
       let html = block.innerHTML;
       html = html.replace(/(#[^\n]*)/g, '<span style="color:#64748b;font-style:italic">$1</span>');
-      html = html.replace(/\b(openspec\s+\w[\w-]*)/g, '<span style="color:#a5b4fc">$1</span>');
-      html = html.replace(/(\/opsx:[a-z-]+)/g, '<span style="color:#818cf8;font-weight:600">$1</span>');
-      html = html.replace(/(\/opsx-[a-z-]+)/g, '<span style="color:#818cf8;font-weight:600">$1</span>');
+      html = html.replace(/\b(superpower\s+\w[\w-]*)/g, '<span style="color:#a5b4fc">$1</span>');
+      html = html.replace(/(@skills:[a-z-]+)/g, '<span style="color:#818cf8;font-weight:600">$1</span>');
+      html = html.replace(/(@[a-z-]+)/g, '<span style="color:#818cf8;font-weight:600">$1</span>');
       html = html.replace(/\b(npm|pnpm|yarn|bun|nix|export|cd)\b/g, '<span style="color:#c4b5fd">$1</span>');
       html = html.replace(/(✓)/g, '<span style="color:#10b981">$1</span>');
       html = html.replace(/(⚠)/g, '<span style="color:#f59e0b">$1</span>');
@@ -524,7 +520,7 @@ console.log('%cAI-native spec-driven development system', 'color: #94a3b8');
         if (loadedCount === sections.length) onAllLoaded();
       })
       .catch(err => {
-        console.warn(`[OpenSpec Docs] ${err.message}`);
+        console.warn(`[Superpower Skills Docs] ${err.message}`);
         container.innerHTML = `<div style="padding:2rem;color:#f87171;text-align:center">
           ⚠ 内容加载失败，请通过 HTTP 服务访问（如 python3 -m http.server）<br>
           <small>${err.message}</small>
